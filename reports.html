@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GearGuard | Reports & Analytics</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layouts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">GG</div>
+                    <div>
+                        <div class="logo-text">GearGuard</div>
+                        <div class="logo-tagline">Maintenance Management System</div>
+                    </div>
+                </a>
+                
+                <nav class="nav-main">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <a href="equipment.html" class="nav-link">
+                        <i class="fas fa-tools"></i>
+                        Equipment
+                    </a>
+                    <a href="teams.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Teams
+                    </a>
+                    <a href="calendar.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        Calendar
+                    </a>
+                    <a href="reports.html" class="nav-link active">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Reports Page Content -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Reports & Analytics</h1>
+                <div class="dashboard-actions">
+                    <button class="btn btn-primary" id="generateReportBtn">
+                        <i class="fas fa-file-export"></i>
+                        Generate Report
+                    </button>
+                    <div class="d-flex gap-2">
+                        <select class="form-control select-control" id="reportPeriod">
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                        <button class="btn btn-secondary" id="refreshReportsBtn">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Grid -->
+            <div class="reports-grid" id="reportsGrid">
+                <!-- Charts will be populated by JavaScript -->
+                <div class="chart-container">
+                    <h3 class="chart-title">Maintenance Requests by Status</h3>
+                    <canvas id="statusChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Request Types Distribution</h3>
+                    <canvas id="typeChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Team Performance</h3>
+                    <canvas id="teamChart" width="400" height="300"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3 class="chart-title">Equipment Maintenance Frequency</h3>
+                    <canvas id="equipmentChart" width="400" height="300"></canvas>
+                </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="stats-grid mt-4">
+                <div class="card stats-card">
+                    <div class="stats-value" id="avgResolutionTime">0</div>
+                    <div class="stats-label">Avg. Resolution Time</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stats-value" id="preventiveRatio">0%</div>
+                    <div class="stats-label">Preventive Ratio</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stats-value" id="downtimeReduction">0%</div>
+                    <div class="stats-label">Downtime Reduction</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stats-value" id="costSavings">$0</div>
+                    <div class="stats-label">Estimated Cost Savings</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">API</a>
+                    <a href="#" class="footer-link">Support</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                </div>
+                <div class="copyright">
+                    © 2025 GearGuard Maintenance System.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GearGuard | Maintenance Management Dashboard</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layouts.css">
+    <link rel="stylesheet" href="css/kanban.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">GG</div>
+                    <div>
+                        <div class="logo-text">GearGuard</div>
+                        <div class="logo-tagline">Maintenance Management System</div>
+                    </div>
+                </a>
+                
+                <nav class="nav-main">
+                    <a href="index.html" class="nav-link active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <a href="equipment.html" class="nav-link">
+                        <i class="fas fa-tools"></i>
+                        Equipment
+                    </a>
+                    <a href="teams.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Teams
+                    </a>
+                    <a href="calendar.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        Calendar
+                    </a>
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Maintenance Dashboard</h1>
+                <div class="dashboard-actions">
+                    <button class="btn btn-primary" id="createRequestBtn">
+                        <i class="fas fa-plus"></i>
+                        New Request
+                    </button>
+                    <button class="btn btn-secondary" id="refreshBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Overview -->
+            <div class="stats-grid">
+                <div class="card stats-card" style="border-left: 4px solid var(--status-new);">
+                    <div class="stats-value" id="newRequestsCount">0</div>
+                    <div class="stats-label">New Requests</div>
+                </div>
+                <div class="card stats-card" style="border-left: 4px solid var(--status-in-progress);">
+                    <div class="stats-value" id="inProgressCount">0</div>
+                    <div class="stats-label">In Progress</div>
+                </div>
+                <div class="card stats-card" style="border-left: 4px solid var(--status-repaired);">
+                    <div class="stats-value" id="repairedCount">0</div>
+                    <div class="stats-label">Repaired</div>
+                </div>
+                <div class="card stats-card" style="border-left: 4px solid var(--danger-color);">
+                    <div class="stats-value" id="overdueCount">0</div>
+                    <div class="stats-label">Overdue</div>
+                </div>
+                <div class="card stats-card" style="border-left: 4px solid var(--accent-color);">
+                    <div class="stats-value" id="equipmentCount">0</div>
+                    <div class="stats-label">Active Equipment</div>
+                </div>
+            </div>
+
+            <!-- Equipment Filter -->
+            <div class="equipment-filter">
+                <span class="filter-label">Filter by Equipment:</span>
+                <select class="form-control select-control" id="equipmentFilter">
+                    <option value="">All Equipment</option>
+                    <!-- Equipment options will be populated by JavaScript -->
+                </select>
+                <button class="btn btn-sm btn-secondary" id="clearFilterBtn">
+                    <i class="fas fa-times"></i>
+                    Clear Filter
+                </button>
+            </div>
+
+            <!-- Kanban Board -->
+            <div class="kanban-board" id="kanbanBoard">
+                <!-- New Requests Column -->
+                <div class="kanban-column new" data-status="New">
+                    <div class="kanban-column-header">
+                        <h3 class="column-title">New</h3>
+                        <div class="column-count" id="newCount">0</div>
+                    </div>
+                    <div class="kanban-column-content" id="newColumn">
+                        <!-- Cards will be populated by JavaScript -->
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fas fa-inbox"></i></div>
+                            <p>No new requests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- In Progress Column -->
+                <div class="kanban-column in-progress" data-status="In Progress">
+                    <div class="kanban-column-header">
+                        <h3 class="column-title">In Progress</h3>
+                        <div class="column-count" id="inProgressColumnCount">0</div>
+                    </div>
+                    <div class="kanban-column-content" id="inProgressColumn">
+                        <!-- Cards will be populated by JavaScript -->
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fas fa-cogs"></i></div>
+                            <p>No requests in progress</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Repaired Column -->
+                <div class="kanban-column repaired" data-status="Repaired">
+                    <div class="kanban-column-header">
+                        <h3 class="column-title">Repaired</h3>
+                        <div class="column-count" id="repairedColumnCount">0</div>
+                    </div>
+                    <div class="kanban-column-content" id="repairedColumn">
+                        <!-- Cards will be populated by JavaScript -->
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fas fa-check-circle"></i></div>
+                            <p>No repaired requests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrap Column -->
+                <div class="kanban-column scrap" data-status="Scrap">
+                    <div class="kanban-column-header">
+                        <h3 class="column-title">Scrap</h3>
+                        <div class="column-count" id="scrapCount">0</div>
+                    </div>
+                    <div class="kanban-column-content" id="scrapColumn">
+                        <!-- Cards will be populated by JavaScript -->
+                        <div class="empty-state">
+                            <div class="empty-state-icon"><i class="fas fa-trash-alt"></i></div>
+                            <p>No scrapped requests</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Request Modal -->
+    <div class="modal" id="createRequestModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Maintenance Request</h2>
+                <button class="btn btn-icon" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="requestForm">
+                    <div class="form-group">
+                        <label class="form-label" for="requestSubject">Subject *</label>
+                        <input type="text" class="form-control" id="requestSubject" required placeholder="Brief description of the issue">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestEquipment">Equipment *</label>
+                        <select class="form-control select-control" id="requestEquipment" required>
+                            <option value="">Select Equipment</option>
+                            <!-- Equipment options will be populated by JavaScript -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestType">Request Type *</label>
+                        <select class="form-control select-control" id="requestType" required>
+                            <option value="">Select Type</option>
+                            <option value="Corrective">Corrective (Breakdown)</option>
+                            <option value="Preventive">Preventive (Scheduled)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestTeam">Maintenance Team</label>
+                        <select class="form-control select-control" id="requestTeam" disabled>
+                            <!-- Will be auto-filled based on equipment selection -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestTechnician">Technician</label>
+                        <select class="form-control select-control" id="requestTechnician" disabled>
+                            <!-- Will be auto-filled based on team selection -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestDate">Scheduled Date</label>
+                        <input type="date" class="form-control" id="requestDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestPriority">Priority</label>
+                        <select class="form-control select-control" id="requestPriority">
+                            <option value="Low">Low</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="High">High</option>
+                            <option value="Urgent">Urgent</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="requestDescription">Description</label>
+                        <textarea class="form-control" id="requestDescription" rows="4" placeholder="Detailed description of the issue or maintenance required"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                <button class="btn btn-primary" id="submitRequestBtn">Create Request</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">API</a>
+                    <a href="#" class="footer-link">Support</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                </div>
+                <div class="copyright">
+                    © 2025 GearGuard Maintenance System.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/kanban.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

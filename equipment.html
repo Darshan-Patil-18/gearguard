@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GearGuard | Equipment Management</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layouts.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <div class="logo-icon">GG</div>
+                    <div>
+                        <div class="logo-text">GearGuard</div>
+                        <div class="logo-tagline">Maintenance Management System</div>
+                    </div>
+                </a>
+                
+                <nav class="nav-main">
+                    <a href="index.html" class="nav-link">
+                        <i class="fas fa-tachometer-alt"></i>
+                        Dashboard
+                    </a>
+                    <a href="equipment.html" class="nav-link active">
+                        <i class="fas fa-tools"></i>
+                        Equipment
+                    </a>
+                    <a href="teams.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        Teams
+                    </a>
+                    <a href="calendar.html" class="nav-link">
+                        <i class="fas fa-calendar-alt"></i>
+                        Calendar
+                    </a>
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        Reports
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Equipment Page Content -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Equipment Management</h1>
+                <div class="dashboard-actions">
+                    <button class="btn btn-primary" id="addEquipmentBtn">
+                        <i class="fas fa-plus"></i>
+                        Add Equipment
+                    </button>
+                    <button class="btn btn-secondary" id="exportEquipmentBtn">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                </div>
+            </div>
+
+            <!-- Equipment Stats -->
+            <div class="stats-grid">
+                <div class="card stats-card">
+                    <div class="stats-value" id="totalEquipmentCount">0</div>
+                    <div class="stats-label">Total Equipment</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stats-value" id="activeEquipmentCount">0</div>
+                    <div class="stats-label">Active Equipment</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stats-value" id="scrappedEquipmentCount">0</div>
+                    <div class="stats-label">Scrapped Equipment</div>
+                </div>
+                <div class="card stats-card">
+                    <div class="stats-value" id="underWarrantyCount">0</div>
+                    <div class="stats-label">Under Warranty</div>
+                </div>
+            </div>
+
+            <!-- Equipment Grid -->
+            <div class="equipment-grid" id="equipmentGrid">
+                <!-- Equipment cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Equipment Modal -->
+    <div class="modal" id="addEquipmentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Equipment</h2>
+                <button class="btn btn-icon" id="closeEquipmentModalBtn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="equipmentForm">
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentName">Equipment Name *</label>
+                        <input type="text" class="form-control" id="equipmentName" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentSerial">Serial Number *</label>
+                        <input type="text" class="form-control" id="equipmentSerial" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentDepartment">Department</label>
+                        <select class="form-control select-control" id="equipmentDepartment">
+                            <option value="Manufacturing">Manufacturing</option>
+                            <option value="Assembly">Assembly</option>
+                            <option value="Packaging">Packaging</option>
+                            <option value="Warehouse">Warehouse</option>
+                            <option value="Facilities">Facilities</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentLocation">Location</label>
+                        <input type="text" class="form-control" id="equipmentLocation">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentTeam">Maintenance Team</label>
+                        <select class="form-control select-control" id="equipmentTeam">
+                            <option value="Team Alpha">Team Alpha</option>
+                            <option value="Team Beta">Team Beta</option>
+                            <option value="Team Gamma">Team Gamma</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentPurchaseDate">Purchase Date</label>
+                        <input type="date" class="form-control" id="equipmentPurchaseDate">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="equipmentWarranty">Warranty Until</label>
+                        <input type="date" class="form-control" id="equipmentWarranty">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEquipmentBtn">Cancel</button>
+                <button class="btn btn-primary" id="saveEquipmentBtn">Save Equipment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Documentation</a>
+                    <a href="#" class="footer-link">API</a>
+                    <a href="#" class="footer-link">Support</a>
+                    <a href="#" class="footer-link">Privacy Policy</a>
+                </div>
+                <div class="copyright">
+                    © 2025 GearGuard Maintenance System.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/equipment.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

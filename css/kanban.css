@@ -1,0 +1,206 @@
+/* css/kanban.css */
+/* Kanban board specific styles */
+
+/* Kanban Drag & Drop */
+.kanban-column.drop-zone {
+  background-color: rgba(52, 152, 219, 0.1);
+  border: 2px dashed var(--secondary-color);
+}
+
+.kanban-column.drop-zone .kanban-column-content {
+  min-height: 100px;
+}
+
+/* Request Card Drag States */
+.request-card.drag-over {
+  border: 2px solid var(--secondary-color);
+  box-shadow: 0 0 20px rgba(52, 152, 219, 0.3);
+}
+
+/* Kanban Column Animations */
+.kanban-column {
+  transition: all var(--transition-normal);
+}
+
+.kanban-column:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--box-shadow-lg);
+}
+
+/* Request Card Expandable Details */
+.request-details {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--transition-normal);
+}
+
+.request-card.expanded .request-details {
+  max-height: 300px;
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--light-color);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.detail-label {
+  color: var(--gray-dark);
+  font-size: var(--font-size-sm);
+}
+
+.detail-value {
+  font-weight: 500;
+  text-align: right;
+}
+
+/* Quick Actions */
+.request-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.request-card:hover .request-actions {
+  opacity: 1;
+}
+
+.action-btn {
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: var(--light-color);
+  border-radius: var(--border-radius-sm);
+  cursor: pointer;
+  font-size: var(--font-size-xs);
+  transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+  background: var(--gray-light);
+}
+
+/* Priority Indicators */
+.priority-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.priority-high { background-color: var(--danger-color); }
+.priority-medium { background-color: var(--warning-color); }
+.priority-low { background-color: var(--success-color); }
+
+/* Duration Input */
+.duration-input {
+  display: none;
+  margin-top: var(--spacing-md);
+}
+
+.request-card[data-status="Repaired"] .duration-input {
+  display: block;
+}
+
+.duration-input input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--gray-light);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+}
+
+/* Equipment Filter */
+.equipment-filter {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  margin-bottom: var(--spacing-lg);
+  padding: var(--spacing-md);
+  background: white;
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--box-shadow-sm);
+}
+
+.filter-label {
+  font-weight: 500;
+  color: var(--dark-color);
+}
+
+.filter-select {
+  flex: 1;
+  max-width: 300px;
+}
+
+/* Empty Column State */
+.empty-column {
+  text-align: center;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  color: var(--gray-medium);
+  border: 2px dashed var(--gray-light);
+  border-radius: var(--border-radius-md);
+  margin-top: var(--spacing-md);
+}
+
+.empty-column-icon {
+  font-size: 32px;
+  margin-bottom: var(--spacing-md);
+  opacity: 0.5;
+}
+
+/* Loading State for Cards */
+.request-card.loading {
+  position: relative;
+  overflow: hidden;
+}
+
+.request-card.loading::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.4), 
+    transparent);
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Compact View for Small Screens */
+@media (max-width: 768px) {
+  .request-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .request-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+  }
+  
+  .request-actions {
+    opacity: 1;
+  }
+  
+  .request-details .detail-row {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+  
+  .detail-value {
+    text-align: left;
+  }
+}
